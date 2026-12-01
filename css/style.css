@@ -369,16 +369,28 @@ svg{display:block}
 
 /* ───── 견적문의 약관 동의 영역 (필수 2 + 선택 2, 선택은 접힘) ───── */
 .agree{display:grid;gap:0;padding:6px 22px 18px;border:1px solid var(--line);border-radius:14px;background:#fafcff}
-.agree__title{float:left;width:100%;padding:16px 0 12px;font-size:16px;font-weight:800;color:var(--navy)}
+.agree__title{float:left;width:100%;padding:16px 0 12px;font-size:16px;font-weight:600;color:var(--navy)}
 .agree__row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .form .agree label{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;font-weight:500;font-size:15px;color:var(--text);cursor:pointer}
-.form .agree label>input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--navy)}
-.agree__row--all{justify-content:flex-start;border-top:0;padding:14px 16px;margin-bottom:6px;border-radius:10px;background:#eaf1fb}
-.form .agree .agree__row--all span{font-weight:800;color:var(--navy);font-size:16px}
-.agree__req{font-style:normal;font-weight:800;color:#d93025}
-.agree__sel{font-style:normal;font-weight:800;color:var(--blue)}
+.form .agree label>input{flex:none;width:20px;height:20px;margin:0;appearance:none;-webkit-appearance:none;border:1.5px solid #c9d2df;border-radius:50%;background:#fff;cursor:pointer;transition:background-color .15s,border-color .15s}
+.form .agree label>input:checked{border-color:var(--navy);background:radial-gradient(circle,var(--navy) 0 4.5px,#fff 5px)}
+.form .agree label>input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.agree__row--all{justify-content:flex-start;border-top:0}
+.form .agree .agree__row--all span{font-size:16px}
+.agree__req{font-style:normal;font-weight:500;color:#d93025}
+.agree__sel{font-style:normal;font-weight:500;color:var(--blue)}
 .agree__view{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .agree__view:hover,.agree__view:focus-visible{color:var(--blue)}
+.agree__opt{border-top:1px solid var(--line)}
+.agree__toggle{position:relative;display:grid;gap:3px;width:100%;padding:13px 32px 13px 0;border:0;background:none;text-align:left;font:inherit;color:var(--text);cursor:pointer}
+.agree__opt-head{font-size:15px;font-weight:500}
+.agree__opt-sub{font-size:13.5px;color:var(--muted)}
+.agree__state.is-on{color:var(--blue);font-weight:600}
+.agree__chev{position:absolute;right:6px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);transition:transform .2s}
+.agree__toggle[aria-expanded="true"] .agree__chev{transform:rotate(-135deg);margin-top:-2px}
+.agree__toggle:hover .agree__opt-head,.agree__toggle:focus-visible .agree__opt-head{color:var(--blue)}
+.agree__opt-body{margin:0 0 4px;padding:2px 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.agree__opt-body .agree__row:first-child{border-top:0}
 .agree__note{margin-top:10px;font-size:13.5px;color:var(--muted)}
 .legal__table{width:100%;margin:16px 0;border-collapse:collapse;border-top:2px solid var(--navy);font-size:14.5px}
 .legal__table th,.legal__table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -422,9 +434,11 @@ p,li,dd,td,th,.gain span,.docs2__list span,.ph__lead,.kh p,.cmp-note,.legal__not
 .agree{padding:2px 18px 10px}
 .agree__title{padding:10px 0 8px;font-size:14.5px}
 .agree__row{padding:7px 0}
-.agree__row--all{padding:8px 12px;margin-bottom:2px}
 .form .agree label{font-size:14px}
 .form .agree .agree__row--all span{font-size:14.5px}
+.agree__toggle{padding:8px 28px 8px 0;gap:1px}
+.agree__opt-head{font-size:14px}
+.agree__opt-sub{font-size:12.5px}
 .agree__note{margin-top:4px;font-size:12.5px}
 .submit{padding:14px;font-size:16px}
 .form__note{font-size:13px;line-height:1.5}

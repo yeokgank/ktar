@@ -69,19 +69,44 @@
     fillGuide();
   }
 
-  // 동의: 모두 동의 / [필수] 개인정보 수집 / [선택] 마케팅 활용. 각 항목은 기본 미선택이며,
-  // '모두 동의'는 두 항목을 함께 켜고 끈다. 필수 항목만 동의해도 접수 가능.
+  // 동의: 모두 동의 / [필수] 개인정보 수집 및 이용 / [선택] 마케팅 및 제휴 혜택(아코디언: 마케팅 정보 수신,
+  // 개인정보 제3자 제공). 각 항목은 기본 미선택·개별 동의/해제. 선택 영역은 기본 접힘이며, 접힌 상태에서도
+  // 세부 항목 종류와 동의 개수(n/2)를 요약 줄에 보여주고, 동의한 항목명은 강조한다. 필수 항목만 동의해도 접수 가능.
   var agreeAll = document.querySelector('[data-agree-all]');
   var agrees = document.querySelectorAll('[data-agree]');
+  var optAgrees = document.querySelectorAll('[data-agree-opt]');
+  var optToggle = document.querySelector('.agree__toggle');
+  var optBody = document.getElementById('agreeOpt');
+  var optCount = document.querySelector('[data-agree-count]');
+  var optLabel = document.querySelector('[data-agree-toggle-label]');
+  var setOptOpen = function (open) {
+    if (!optToggle || !optBody) return;
+    optBody.hidden = !open;
+    optToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (optLabel) optLabel.textContent = open ? '접기' : '펼치기';
+  };
   var syncAgrees = function () {
     if (agreeAll) agreeAll.checked = Array.prototype.every.call(agrees, function (c) { return c.checked; });
+    var n = 0;
+    optAgrees.forEach(function (c) {
+      if (c.checked) n += 1;
+      var state = document.querySelector('[data-agree-state="' + c.name + '"]');
+      if (!state) return;
+      state.classList.toggle('is-on', c.checked);
+    });
+    if (optCount) optCount.textContent = '(' + n + '/' + optAgrees.length + ')';
   };
   if (agreeAll) {
     agreeAll.addEventListener('change', function () {
       agrees.forEach(function (c) { c.checked = agreeAll.checked; });
+      syncAgrees();
     });
-    agrees.forEach(function (c) { c.addEventListener('change', syncAgrees); });
   }
+  agrees.forEach(function (c) { c.addEventListener('change', syncAgrees); });
+  if (optToggle) {
+    optToggle.addEventListener('click', function () { setOptOpen(optBody.hidden); });
+  }
+  syncAgrees();
   if (form) form.addEventListener('reset', function () { setTimeout(syncAgrees, 0); });
 
   if (form) {
