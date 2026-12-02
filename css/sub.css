@@ -45,6 +45,8 @@ body.sub{padding-top:var(--header-h)}
 .tbl thead th{background:#f3f6fa;color:var(--navy);font-weight:700;text-align:center}
 .tbl tbody th{width:160px;background:#f8fafc;color:var(--navy);font-weight:700;white-space:nowrap}
 .tbl td.c,.tbl th.c{text-align:center}
+/* 머리글이 있는 표는 가운데 정렬 (주소 표처럼 머리글이 없는 표는 왼쪽 유지) */
+.tbl thead~tbody th,.tbl thead~tbody td{text-align:center;vertical-align:middle}
 .tbl td{color:#2c3750}
 
 /* 절차: 가로 단계 */

@@ -67,7 +67,7 @@
 .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 .cmp{width:100%;min-width:760px;border-collapse:collapse;border-top:2px solid var(--navy);background:#fff}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
-.cmp th,.cmp td{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7;text-align:left;vertical-align:top}
+.cmp th,.cmp td{padding:18px 22px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7;text-align:center;vertical-align:middle}
 .cmp thead th{background:#f3f6fa;color:var(--navy);font-size:16px;font-weight:800}
 .cmp thead th.rec{background:var(--navy);color:#fff}
 .cmp thead th.rec small{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--sky);color:#04204a;font-size:12px;font-weight:800;letter-spacing:.04em;border-radius:4px}

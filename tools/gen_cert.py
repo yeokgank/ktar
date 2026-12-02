@@ -324,8 +324,8 @@ def build(slug, repo):
     head = re.sub(r"<title>.*?</title>", f"<title>{t} | KTAR 한국시험평가원</title>", head)
     head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{plain(d["lead"])}">', head)
     head = head.replace('<li><a href="../cert/gs.html">', '<li class="is-current"><a href="../cert/gs.html">', 1)
-    head = head.replace('<link rel="stylesheet" href="../css/sub.css?v=20261203a">',
-                        '<link rel="stylesheet" href="../css/sub.css?v=20261203a">\n<link rel="stylesheet" href="../css/cert.css?v=20261203a">')
+    head = head.replace('<link rel="stylesheet" href="../css/sub.css?v=20261203b">',
+                        '<link rel="stylesheet" href="../css/sub.css?v=20261203b">\n<link rel="stylesheet" href="../css/cert.css?v=20261203b">')
 
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in d["facts"])
     sw = "".join(f'<a href="{s}.html"' + (' aria-current="page"' if s == slug else "") + f">{n}</a>" for n, s in SWITCH)
