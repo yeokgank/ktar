@@ -4,7 +4,7 @@
 .cp .inner{max-width:1200px}
 
 /* 히어로 */
-.ph{position:relative;background:#0b2150 url(../images/about-bg.svg) center/cover no-repeat;color:#fff;overflow:hidden}
+.ph{position:relative;background:#0b2150 url(../images/about-bg.svg?v=20261203) center/cover no-repeat;color:#fff;overflow:hidden}
 .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--sky) 0 120px,transparent 120px)}
 .ph__inner{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center;padding-top:28px;padding-bottom:72px}
 .ph .crumb{grid-column:1/-1;justify-content:flex-start;padding:0 0 28px;color:#9fb6d9}
@@ -131,7 +131,7 @@
 .docs-note{margin-top:16px;font-size:14px;color:var(--muted)}
 
 /* 문의 */
-.contact{background:#0b2150 url(../images/about-bg.svg) center/cover no-repeat;color:#fff;padding:72px 0}
+.contact{background:#0b2150 url(../images/about-bg.svg?v=20261203) center/cover no-repeat;color:#fff;padding:72px 0}
 .contact__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
 .contact h2{font-size:clamp(24px,2.8vw,34px);line-height:1.4;font-weight:800;letter-spacing:-.025em}
 .contact p{margin-top:14px;color:#c3d3ec;font-size:16.5px;line-height:1.8}

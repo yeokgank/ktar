@@ -3,7 +3,7 @@ body.sub{padding-top:var(--header-h)}
 .sub .header{position:fixed;top:0}
 
 /* 상단 비주얼 */
-.sub-hero{background:#0b2150 url(../images/about-bg.svg) center/cover no-repeat;color:#fff}
+.sub-hero{background:#0b2150 url(../images/about-bg.svg?v=20261203) center/cover no-repeat;color:#fff}
 .sub-hero__inner{padding-top:60px;padding-bottom:56px;text-align:center}
 .sub-hero h1{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.02em}
 .sub-hero__lead{margin-top:12px;color:#b9cdea;font-size:16px}
