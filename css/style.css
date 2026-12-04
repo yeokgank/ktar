@@ -319,6 +319,7 @@ svg{display:block}
 .inquiry__hours{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 .inquiry__hours dt{font-weight:700;color:var(--navy)}
 .inquiry__hours dd+dd::before{content:"·";margin-right:14px;opacity:.6}
+.inquiry__note{margin-top:10px;font-size:15px;color:var(--muted);word-break:keep-all}
 .form__field{display:grid;gap:8px}
 .form__field>label{font-weight:700;font-size:14px}
 .form__field>label i{color:#d93025;font-style:normal}
