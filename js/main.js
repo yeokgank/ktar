@@ -35,7 +35,7 @@
   setPlaying(playing);
 
   // 견적 문의 폼: 필수 항목 검사 + 접수 전송.
-  // 접수 저장·담당자 전달 엔드포인트는 form[data-endpoint] 로 지정한다(미지정 시 전송하지 않음).
+  // 전송: form[data-endpoint](/api/contact) → CloudFront → Lambda → SES. 운영 도메인에서만 보낸다(kocert 와 같은 구조).
   var form = document.getElementById('inquiryForm');
 
   // 문의 내용 작성 양식: 문의 분야를 고르면 입력란에 양식 텍스트를 넣는다(참고용, 항목별 필수 아님).
@@ -111,34 +111,102 @@
 
   if (form) {
     var msg = form.querySelector('.form__msg');
+    var LIVE_HOSTS = ['ktar.kr', 'www.ktar.kr'];
+    var SEND_TIMEOUT_MS = 60000; // 첨부 4MB 업로드 여유
     var MSG_REQUIRED = '필수 항목을 입력해 주세요.';
+    var MSG_FORMAT = '연락처·이메일 형식을 확인해 주세요.';
     var MSG_DONE = '문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';
-    var MSG_FAIL = '접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+    var MSG_FAIL = '접수 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 contact@ktar.kr 로 연락해 주세요.';
+    var MSG_PREVIEW = '시안 화면에서는 전송되지 않습니다. 운영 사이트(ktar.kr)에서 접수됩니다.';
+    // 첨부 제한은 서버(ktar-infra lambda/contact/lib.mjs)와 같게 유지한다. 서버가 파일 형식까지 다시 확인한다.
+    var ATTACH_EXT = ['pdf', 'hwp', 'hwpx', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
+    var ATTACH_MAX_FILES = 5;
+    var ATTACH_MAX_BYTES = 4 * 1024 * 1024;
+    var fileInput = form.querySelector('input[type="file"]');
+    var fileProblem = function (files) {
+      if (files.length > ATTACH_MAX_FILES) return '첨부파일은 최대 ' + ATTACH_MAX_FILES + '개까지 보낼 수 있습니다.';
+      var bad = files.find(function (f) {
+        var dot = f.name.lastIndexOf('.');
+        return dot < 0 || ATTACH_EXT.indexOf(f.name.slice(dot + 1).toLowerCase()) === -1;
+      });
+      if (bad) return bad.name + ': PDF · HWP · Word · Excel · PowerPoint 파일만 보낼 수 있습니다.';
+      if (files.some(function (f) { return f.size === 0; })) return '빈 파일은 보낼 수 없습니다.';
+      var total = files.reduce(function (sum, f) { return sum + f.size; }, 0);
+      return total > ATTACH_MAX_BYTES ? '첨부파일 합계가 4MB를 넘습니다. 파일을 줄여 주세요.' : '';
+    };
+    var toAttachment = function (file) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () {
+          var url = String(r.result);
+          resolve({ name: file.name, data: url.slice(url.indexOf(',') + 1) });
+        };
+        r.onerror = function () { reject(r.error); };
+        r.readAsDataURL(file);
+      });
+    };
+    var invalidMessage = function (el) {
+      if (el.validity.customError) return el.validationMessage;
+      return el.validity.valueMissing ? MSG_REQUIRED : MSG_FORMAT;
+    };
+    var buildPayload = function (attachments) {
+      var value = function (name) { return form.elements[name].value.trim(); };
+      var checked = function (name) { return form.elements[name].checked; };
+      return {
+        kind: form.getAttribute('data-kind'),
+        type: value('type'), company: value('company'), name: value('name'),
+        tel: value('tel'), email: value('email'), message: value('message'),
+        consent: checked('agree_privacy'),
+        agree_marketing: checked('agree_marketing'),
+        agree_thirdparty: checked('agree_thirdparty'),
+        _gotcha: value('_gotcha'),
+        attachments: attachments
+      };
+    };
     var say = function (text, isError) {
       msg.textContent = text;
       msg.hidden = false;
       msg.classList.toggle('is-error', !!isError);
     };
+    var syncFiles = function () {
+      var problem = fileProblem(Array.from(fileInput.files));
+      fileInput.setCustomValidity(problem);
+      if (problem) say(problem, true); else msg.hidden = true;
+    };
+    fileInput.addEventListener('change', syncFiles);
+    form.addEventListener('reset', function () { fileInput.setCustomValidity(''); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var btn = form.querySelector('.submit');
+      if (btn.disabled) return;
       if (!form.checkValidity()) {
-        say(MSG_REQUIRED, true);
-        var bad = form.querySelector(':invalid');
-        if (bad) bad.focus();
+        // fieldset 도 :invalid 에 걸리므로 입력 요소만 찾는다.
+        var bad = form.querySelector('input:invalid, select:invalid, textarea:invalid');
+        say(invalidMessage(bad), true);
+        bad.focus();
         return;
       }
-      var endpoint = form.getAttribute('data-endpoint');
-      if (!endpoint) return;
-      var btn = form.querySelector('.submit');
+      if (LIVE_HOSTS.indexOf(location.hostname) === -1) { say(MSG_PREVIEW, false); return; }
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, SEND_TIMEOUT_MS);
       btn.disabled = true;
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      msg.hidden = true;
+      Promise.all(Array.from(fileInput.files).map(toAttachment))
+        .then(function (attachments) {
+          return fetch(form.getAttribute('data-endpoint'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildPayload(attachments)),
+            signal: ctrl.signal
+          });
+        })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();
           say(MSG_DONE, false);
         })
         .catch(function () { say(MSG_FAIL, true); })
-        .then(function () { btn.disabled = false; });
+        .then(function () { clearTimeout(timer); btn.disabled = false; });
     });
   }
 })();

@@ -166,16 +166,16 @@
           <p class="inquiry__note">한국시험평가원은 고객의 편리한 서비스 이용을 위해 항상 노력하겠습니다.</p>
         </div>
       </div>
-      <form class="form" id="inquiryForm" action="#" method="post" enctype="multipart/form-data" novalidate>
+      <form class="form" id="inquiryForm" action="#" method="post" data-endpoint="/api/contact" data-kind="quote" novalidate>
         <div class="form__main">
           <div class="form__fields">
             <div class="form__row">
-              <label>회사명 <i>*</i><input type="text" name="company" required></label>
-              <label>담당자명 <i>*</i><input type="text" name="name" required></label>
+              <label>회사명 <i>*</i><input type="text" name="company" maxlength="100" required></label>
+              <label>담당자명 <i>*</i><input type="text" name="name" maxlength="50" required></label>
             </div>
             <div class="form__row">
-              <label>연락처 <i>*</i><input type="tel" name="tel" placeholder="010-0000-0000" required></label>
-              <label>이메일 <i>*</i><input type="email" name="email" required></label>
+              <label>연락처 <i>*</i><input type="tel" name="tel" placeholder="010-0000-0000" maxlength="20" pattern="[0-9\-\s\+]{9,20}" required></label>
+              <label>이메일 <i>*</i><input type="email" name="email" maxlength="254" required></label>
             </div>
             <label>문의 분야 <i>*</i>
               <select name="type" id="inquiryType" required>
@@ -183,13 +183,14 @@
                 <option data-guide="certified">공인시험</option><option data-guide="vv">일반시험(V&amp;V)</option><option>GS인증</option><option data-guide="kc">KC인증</option><option>클라우드서비스</option><option>기타</option>
               </select>
             </label>
-            <label>첨부파일<input type="file" name="files" multiple></label>
+            <label>첨부파일<input type="file" name="attachments" multiple accept=".pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx"></label>
           </div>
           <div class="form__field">
             <label for="inquiryMessage">문의 내용 <i>*</i></label>
-            <textarea name="message" id="inquiryMessage" rows="8" required></textarea>
+            <textarea name="message" id="inquiryMessage" rows="8" maxlength="5000" required></textarea>
             <ul class="form__hint">
               <li>※ 확인 가능한 항목만 작성해 주셔도 상담이 가능합니다.</li>
+              <li>※ 첨부파일은 PDF · HWP · Word · Excel · PowerPoint, 최대 5개 · 합계 4MB까지 보낼 수 있습니다.</li>
               <li>※ 보안이 필요한 자료는 담당자와 상담 후 별도로 전달해 주시기 바랍니다.</li>
             </ul>
           </div>
@@ -220,6 +221,7 @@
           </div>
           <p class="agree__note">선택 항목에 동의하지 않아도 견적 문의가 가능합니다.</p>
         </fieldset>
+        <div class="sr-only" aria-hidden="true"><label>비워 두세요<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <p class="form__msg" role="status" aria-live="polite" hidden></p>
         <button type="submit" class="submit">견적 문의 접수</button>
         <p class="form__note">문의 접수 후 담당자가 연락드리며, 시험 조건 및 필요 자료 확인 후 3영업일 이내 견적서를 발행해 드립니다.</p>
@@ -253,7 +255,7 @@
   <a href="#top" class="float__b" aria-label="맨 위로"><svg><use href="#i-up"/></svg></a>
 </aside>
 
-<script src="js/main.js?v=20261201b"></script>
+<script src="js/main.js?v=20261203"></script>
 <script src="js/nav.js?v=20261124b"></script>
 <script src="js/wrap.js?v=20261125r"></script>
 <script src="js/legal.js?v=20261125c"></script>
