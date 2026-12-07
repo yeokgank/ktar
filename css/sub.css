@@ -81,14 +81,10 @@ body.sub{padding-top:var(--header-h)}
 .sign b{margin-left:8px;color:var(--text);font-size:17px}
 
 /* 오시는 길 */
-.map{position:relative;min-height:360px;border:1px solid var(--line);overflow:hidden;background:
-  linear-gradient(90deg,transparent 49%,#dbe6f5 49% 51%,transparent 51%) 0 0/120px 120px,
-  linear-gradient(0deg,transparent 49%,#dbe6f5 49% 51%,transparent 51%) 0 0/120px 120px,#eef4fb}
-.map::before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:34px;background:#cfe0f6;transform:rotate(-8deg)}
-.map__pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);display:grid;justify-items:center;gap:6px;font-weight:700;color:var(--navy)}
-.map__pin svg{width:50px;height:50px;color:var(--blue)}
-.map__pin span{padding:6px 14px;background:#fff;border:1px solid var(--line);font-size:14px}
-.map__note{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--muted)}
+/* 오시는 길 지도: 카카오맵 지도 퍼가기(roughmap). kocert 와 같은 방식 */
+.map{position:relative;min-height:360px;border:1px solid var(--line);overflow:hidden;background:#eef4fb}
+.map .root_daum_roughmap{width:100% !important;height:100%;padding:0;border:0}
+.map .root_daum_roughmap .wrap_map{height:100% !important;min-height:360px}
 
 .sample-note{margin-top:48px;padding:12px 16px;border:1px solid #eadfb3;background:#fffbea;color:#7a5b00;font-size:13.5px}
 
