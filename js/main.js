@@ -204,6 +204,8 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();
           say(MSG_DONE, false);
+          // 구글광고 전환(리드 양식 제출): 서버 접수 성공 시에만 집계
+          if (typeof window.gtag_report_conversion === 'function') window.gtag_report_conversion();
         })
         .catch(function () { say(MSG_FAIL, true); })
         .then(function () { clearTimeout(timer); btn.disabled = false; });
