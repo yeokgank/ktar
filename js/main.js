@@ -206,6 +206,8 @@
           say(MSG_DONE, false);
           // 구글광고 전환(리드 양식 제출): 서버 접수 성공 시에만 집계
           if (typeof window.gtag_report_conversion === 'function') window.gtag_report_conversion();
+          // GA4 리드 이벤트: 관리 화면에서 '주요 이벤트'로 표시하면 문의 건수로 집계된다
+          if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { send_to: 'G-M7KRMC4BJ8', form_name: 'quote' });
         })
         .catch(function () { say(MSG_FAIL, true); })
         .then(function () { clearTimeout(timer); btn.disabled = false; });
