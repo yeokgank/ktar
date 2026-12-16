@@ -53,9 +53,10 @@ svg{display:block}
 .util [data-nav-toggle]{display:none}
 .util__quote:hover{background:var(--blue)}
 /* 네이버 블로그: 견적 문의 오른쪽의 아이콘 전용 원형 버튼 */
-.util__blog{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #c9d3e2;border-radius:50%;background:#fff;transition:border-color .2s,background .2s}
+.util__blog,.util__kakao{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #c9d3e2;border-radius:50%;background:#fff;transition:border-color .2s,background .2s}
 .util__blog:hover{border-color:#03c75a;background:#f1fbf5}
-.util__blog svg{width:24px;height:24px;flex:none}
+.util__kakao:hover{border-color:#e6cf00;background:#fffce0}
+.util__blog svg,.util__kakao svg{width:24px;height:24px;flex:none}
 
 /* gnb dropdown */
 .gnb>ul>li{position:relative}
@@ -197,6 +198,8 @@ svg{display:block}
 .float a:hover{transform:translateY(-3px)}
 .float svg{width:26px;height:26px}
 .float__a{background:#ff6a13;color:#fff}
+.float__blog{background:#03c75a}
+.float__kakao{background:#fee500}
 .float__b{background:var(--blue);color:#fff}
 
 /* ───── footer ───── */
@@ -229,6 +232,9 @@ svg{display:block}
   .steps li:nth-child(3)::after{display:none}
   .about__facts{grid-template-columns:repeat(2,1fr)}
   .inquiry__inner{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:860px){
+  .gnb ul{gap:14px}.header__inner{gap:16px}
 }
 @media (max-width:768px){
   :root{--header-h:64px}
