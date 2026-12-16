@@ -52,11 +52,12 @@ svg{display:block}
 .util__quote{padding:9px 26px;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;line-height:1.4;letter-spacing:-.01em;white-space:nowrap;transition:background .2s}
 .util [data-nav-toggle]{display:none}
 .util__quote:hover{background:var(--blue)}
-/* 네이버 블로그: 견적 문의 오른쪽의 아이콘 전용 원형 버튼 */
-.util__blog,.util__kakao{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #c9d3e2;border-radius:50%;background:#fff;transition:border-color .2s,background .2s}
-.util__blog:hover{border-color:#03c75a;background:#f1fbf5}
-.util__kakao:hover{border-color:#e6cf00;background:#fffce0}
-.util__blog svg,.util__kakao svg{width:24px;height:24px;flex:none}
+/* 네이버 블로그·카카오톡: 플로팅 버튼(.float)과 같은 디자인의 원형 버튼 */
+.util__blog,.util__kakao{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 4px 12px rgba(11,33,80,.2);transition:transform .25s var(--ease)}
+.util__blog{background:#03c75a}
+.util__kakao{background:#fee500}
+.util__blog:hover,.util__kakao:hover{transform:translateY(-3px)}
+.util__blog svg,.util__kakao svg{width:20px;height:20px}
 
 /* gnb dropdown */
 .gnb>ul>li{position:relative}
